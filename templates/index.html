@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Web OSIS Simple</title>
+    <style>
+        /* Background animasi bergerak */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23d5ab, #23a6d5);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        @keyframes gradientBG {
+            0%{background-position:0% 50%}
+            50%{background-position:100% 50%}
+            100%{background-position:0% 50%}
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h2 {
+            border-bottom: 1px solid white;
+            padding-bottom: 5px;
+        }
+        form {
+            margin-bottom: 15px;
+        }
+        input[type=text] {
+            padding: 6px;
+            width: 70%;
+            border: none;
+            border-radius: 4px;
+        }
+        button {
+            padding: 6px 12px;
+            border: none;
+            background: #23a6d5;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            background: rgba(255,255,255,0.2);
+            margin-bottom: 5px;
+            padding: 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web OSIS Simple</h1>
+
+        <h2>Eskul</h2>
+        <form action="{{ url_for('add_eskul') }}" method="POST">
+            <input type="text" name="nama_eskul" placeholder="Nama Eskul" required />
+            <button type="submit">Tambah Eskul</button>
+        </form>
+        <ul>
+            {% for e in eskuls %}
+                <li>{{ e }}</li>
+            {% else %}
+                <li>Belum ada eskul</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Acara</h2>
+        <form action="{{ url_for('add_acara') }}" method="POST">
+            <input type="text" name="nama_acara" placeholder="Nama Acara" required />
+            <button type="submit">Tambah Acara</button>
+        </form>
+        <ul>
+            {% for a in acaras %}
+                <li>{{ a }}</li>
+            {% else %}
+                <li>Belum ada acara</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Anggota</h2>
+        <form action="{{ url_for('add_anggota') }}" method="POST">
+            <input type="text" name="nama_anggota" placeholder="Nama Anggota" required />
+            <button type="submit">Tambah Anggota</button>
+        </form>
+        <ul>
+            {% for ag in anggotas %}
+                <li>{{ ag }}</li>
+            {% else %}
+                <li>Belum ada anggota</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Pesan Surat</h2>
+        <form action="{{ url_for('add_pesan') }}" method="POST">
+            <input type="text" name="isi_pesan" placeholder="Isi Pesan" required />
+            <button type="submit">Tambah Pesan</button>
+        </form>
+        <ul>
+            {% for p in pesans %}
+                <li>{{ p }}</li>
+            {% else %}
+                <li>Belum ada pesan</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</body>
+</html>
+
